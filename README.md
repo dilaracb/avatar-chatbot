@@ -4,19 +4,22 @@ Konuşma tabanlı duygu analizi, RAG (Retrieval-Augmented Generation) ve gerçek
 
 ## Özellikler
 - **3D Avatar & Dudak Senkronizasyonu:** Three.js & `@pixiv/three-vrm` ile gerçek zamanlı viseme (ağız hareketi) ve yüz ifadesi kontrolü.
-- **Duygu Analizi:** DistilBERT tabanlı metin duygu sınıflandırması.
-- **RAG Bilgi Tabanı:** AKÜ akademik takvim ve bölüm dokümanları üzerinden kaynaklı yanıt üretimi.
-- **Sesli & Yazılı Sohbet:** Türkçe/İngilizce dil desteği ve eller serbest canlı konuşma modu.
+- **Duygu Analizi:** DistilBERT tabanlı 6 sınıflı yerel duygu sınıflandırması.
+- **Yerel LLM & RAG Bilgi Tabanı:** Ollama (`llama3.1:8b`) ve çok dilli embedding (`paraphrase-multilingual-MiniLM-L12-v2`) ile AKÜ dokümanlarından kaynaklı yanıt üretimi.
+- **Sesli & Yazılı Sohbet:** Yerel `faster-whisper` (STT), `edge-tts` (TTS) ve Türkçe/İngilizce dil desteği.
 
 ## Kurulum ve Çalıştırma
-1. Gerekli kütüphaneleri yükleyin:
+1. Gerekli Python kütüphanelerini yükleyin:
 ```bash
 pip install -r requirements.txt
 ```
-2. **Model Ağırlıklarını İndirin:** Büyük model ağırlıkları [Releases (v1.0)](https://github.com/dilaracb/avatar-chatbot/releases/tag/v1.0) bölümünde paylaşılmıştır:
+2. **Yerel Dil Modelini (Ollama) Hazırlayın:** [Ollama](https://ollama.com/) kurulu değilse yükleyin ve modeli indirin:
+```bash
+ollama pull llama3.1:8b
+```
+3. **Model Ağırlıklarını İndirin:** Büyük model ağırlıkları [Releases (v1.0)](https://github.com/dilaracb/avatar-chatbot/releases/tag/v1.0) bölümünde paylaşılmıştır:
    - `wav2vec2_viseme_model.pt` -> `models/` klasörüne yerleştirin.
    - `model.safetensors` -> `models/emotion_distilbert/` klasörüne yerleştirin.
-3. Proje ana dizininde gerekli API anahtarlarını içeren `.env` dosyasını oluşturun.
 4. Sunucuyu başlatın:
 ```bash
 uvicorn main:app --reload --port 8000
