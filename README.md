@@ -1,4 +1,4 @@
-# Etkileşimli 3D Avatar Chatbot (Orijinal Model)
+# Etkileşimli 3D Avatar Chatbot
 
 Konuşma tabanlı duygu analizi, RAG (Retrieval-Augmented Generation) ve gerçek zamanlı dudak senkronizasyonu (lip-sync) özelliklerine sahip 3D VRM avatar chatbot projesi.
 
